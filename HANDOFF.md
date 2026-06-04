@@ -7,147 +7,172 @@
 
 Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 
-## Stack decidida
-- **Supabase** (Postgres + Auth + Storage + RLS multi-tenant) — projeto `ulevoabitxamnyjgypkh`, região `sa-east-1`.
-- **Next.js 16** (App Router, TS, Tailwind v4, src/) servido como **PWA** (app nativo adiado).
-- shadcn/ui (components copy-paste) + tema **Neon Reef**.
-- Pagamentos: gateway BR com split (Pagar.me/Mercado Pago) — Fase 3.
-- Frete: Melhor Envio/Frenet — Fase 6.
-- Hospedagem: Vercel (web) + Supabase (dados).
+## Stack
+- **Supabase** (Postgres + Auth + Storage + RLS multi-tenant) — projeto `ulevoabitxamnyjgypkh`, região `sa-east-1`
+- **Next.js 16** (App Router, TS, Tailwind v4, src/) servido como **PWA**
+- shadcn/ui (components copy-paste em `src/components/ui/`) + tema **Neon Reef**
+- Fontes via `next/font`: Bricolage Grotesque · Instrument Sans · DM Mono
+- Vercel (web) + Supabase (dados); pagamentos BR + frete são Fase 3+
 
-## Brand — Neon Reef (ver pasta `brand/`)
-- Logo: "Giro Ring" (anel teal + seta + ponto magenta). Componente em `src/components/brand/Logo.tsx`.
-- Paleta: Teal `#00E0C7` (primária) · Magenta `#FF2D78` (acento) · Violet `#7C5CFF` (apoio) · Ink `#0B1020` (base) · Cloud `#EAEDF5` (texto).
-- Fontes: Bricolage Grotesque (títulos) · Instrument Sans (UI) · DM Mono (dados/números) — carregadas via `next/font`.
-- Doc de arquitetura completo + schema: `brand/ARQUITETURA_BIGU.md`.
+## Brand — Neon Reef
+- Logo "Giro Ring" em `src/components/brand/Logo.tsx`
+- Paleta: Teal `#00E0C7` · Magenta `#FF2D78` · Violet `#7C5CFF` · Ink `#0B1020` · Cloud `#EAEDF5`
+- Doc completo: `brand/ARQUITETURA_BIGU.md`
 
 ## Acessos / Segredos
-- **`.env.local`** — chaves Supabase + GITHUB_TOKEN + NEXT_PUBLIC_SITE_URL (já no `.gitignore`).
-- **`.env.local.secrets`** — DB password, senhas (já no `.gitignore`).
-- ⚠️ **Rotacionar após o setup**: anon/service_role do Supabase, senha do GitHub e DB password foram expostos no chat.
+- **`.env.local`** — chaves Supabase + GITHUB_TOKEN + NEXT_PUBLIC_SITE_URL (já no `.gitignore`)
+- **`.env.local.secrets`** — DB password, senhas (já no `.gitignore`)
+- ⚠️ **Rotacionar após o setup**: anon/service_role Supabase, senha GitHub e DB password — foram expostos no chat.
 
-## Status atual (autônomo)
+---
 
-- [x] Brand kit v1.0 (Neon Reef) em `brand/`
-- [x] Doc de arquitetura + schema em `brand/ARQUITETURA_BIGU.md`
-- [x] Projeto Next.js criado (App Router, TS, Tailwind v4, src/)
-- [x] **Tema Neon Reef aplicado** em `globals.css` + `layout.tsx` (fontes Bricolage/Instrument/DM Mono via next/font)
-- [x] **Components UI base** em `src/components/ui/` (button, input, label, card) — padrão shadcn copy-paste
-- [x] **Logo** em `src/components/brand/Logo.tsx`
-- [x] **Supabase clients** em `src/lib/supabase/{client,server,middleware}.ts`
-- [x] **Middleware Next** em `src/middleware.ts` (refresca sessão + redireciona `/app` para `/login` se anônimo)
-- [x] **Migration inicial aplicada** em `supabase/migrations/20260604000001_init_identity.sql`:
+## Status (entregue na sessão autônoma)
+
+### ✅ Fase 0 — Landing de validação
+- `/` com hero, dual-audience (fornecedor/comprador), Índice de Liquidez (com mock de scores), passos, CTA final, footer
+
+### ✅ Fase 1 — Auth + cadastro empresa + RLS
+- Migration `20260604000001_init_identity.sql`:
   - Tabelas: `usuarios`, `empresas`, `membros`, `enderecos`
-  - Enums + triggers `updated_at`
-  - RLS habilitado + 12 policies multi-tenant
-  - Função `minhas_empresas()` SECURITY DEFINER (evita recursão em RLS)
+  - 12 RLS policies multi-tenant
+  - Função `minhas_empresas()` SECURITY DEFINER (evita recursão RLS)
   - Trigger `on_auth_user_created` em `auth.users` cria `public.usuarios` no signup
-- [x] **Script de migração** `scripts/db-migrate.mjs` (idempotente, tabela `_bigu_migrations`)
-- [x] **Script de verificação** `scripts/db-check.mjs`
-- [x] **Landing** em `/` (hero + featurecards fornecedor/comprador + Índice de Liquidez + steps + CTAs)
-- [x] **Signup** `/signup` + Server Action (signup com confirmação por email)
-- [x] **Login** `/login` + Server Action
-- [x] **Callback** `/auth/callback` (exchange code for session)
-- [x] **Onboarding** `/onboarding` (cadastro de empresa + cria membro `owner`)
-- [x] **Dashboard placeholder** `/app` com layout + sidebar
-- [x] **Build verde** (`next build` sem erros TS)
-- [x] **git init + commit** (branch `main`, user `bigugiro <hdlmachado@hotmail.com>`)
-- [ ] **Repo `bigugiro/bigu` no GitHub** — token fine-grained não tem `Administration: write`. Ver "Próximos passos imediatos" abaixo.
-- [ ] **Verificar fluxo end-to-end** num browser (signup → confirmar email → onboarding → /app)
-- [ ] **Tipos Supabase**: rodar `npx supabase gen types typescript --project-id ulevoabitxamnyjgypkh` para typar os clients (hoje estão sem genérico)
-- [ ] **Email templates Supabase** apontando para `/auth/callback?next=/onboarding`
-- [ ] **Configurar Site URL no Supabase** dashboard (Auth → URL Configuration) para o domínio de produção
-- [ ] **Vercel deploy** (conectar repo após existir)
+- Fluxo: `/signup` → email de confirmação → `/auth/callback` → `/onboarding` → `/app`
+- `/login` + middleware Next protege `/app/*` e `/onboarding`
+- `/app` layout com sidebar (Estoque, Anúncios, Liquidez, Financeiro, Config, Sair)
 
-## Próximos passos imediatos
+### ✅ Fase 2 — Catálogo + estoque + anúncios
+- Migration `20260604000002_init_catalog.sql`:
+  - Tabelas: `categorias` (com seed top-level), `colecoes`, `produtos`, `produto_midias`, `grades`, `estoque`, `estoque_mov`, `inventarios`, `inventario_itens`
+  - 18 RLS policies + helper `eh_admin_empresa()`
+- Migration `20260604000003_init_anuncios.sql`:
+  - Tabelas: `anuncios`, `anuncio_grades`, `favoritos`
+  - 8 RLS policies (dono lê próprio; ativos visíveis a autenticados)
+  - **View `anuncios_publicos`** (catálogo público — grant a anon/authenticated)
+- Telas:
+  - `/app/estoque` — listagem de produtos com empty state
+  - `/app/estoque/novo` — cadastrar produto (SKU, título, descrição, gênero, custo, tabela)
+  - `/app/estoque/[id]` — detalhe + tabela de grades/saldos + form para adicionar grade (saldo inicial gera movimento de entrada)
+  - `/app/anuncios` — listagem com ações inline Publicar/Pausar
+  - `/app/anuncios/novo` — cria a partir de um produto existente
+- Server Actions: `criarProdutoAction`, `criarGradeAction`, `criarAnuncioAction`, `publicarAnuncioAction`, `pausarAnuncioAction`
 
-### 1) Criar o repo `bigugiro/bigu` no GitHub (manual, ~10 s)
+### Infra/DX
+- `scripts/db-migrate.mjs` — runner idempotente (tabela `_bigu_migrations` registra checksum)
+- `scripts/db-check.mjs` — lista tabelas/RLS/policies
+- `scripts/git-push.ps1` — empurra usando `GITHUB_TOKEN` do `.env.local` e remove o token do remote depois
+- Build `next build` 100% verde (13 rotas: 9 dinâmicas + 2 estáticas)
+- Smoke test `curl` ok: `/` 200 (62KB), `/login` 200, `/signup` 200, `/app` 307→`/login?next=/app`
 
-O token fine-grained atual **não pode criar repos** (faltam permissões de Administration). Duas opções:
+---
 
-**Opção A — Web (mais rápido):**
-1. Abrir: <https://github.com/new?owner=bigugiro&name=bigu&visibility=private>
-2. Confirmar: owner=`bigugiro`, name=`bigu`, **Private**, **SEM** README/gitignore/license
-3. Clicar **Create repository**
+## ⚠️ Bloqueador único restante: criar o repo no GitHub
 
-**Opção B — Atualizar permissões do token:**
-- Em GitHub → Settings → Developer settings → Personal access tokens → Fine-grained → editar o token → Account permissions → **Administration: Read and write**.
+O fine-grained PAT atual não tem `Administration: write` → API recusa criação. Tudo está commitado local (3 commits na branch `main`) com `origin` configurado.
 
-### 2) Subir o código (já está tudo commitado local)
+### Opção A — Web (10s)
+1. Abrir <https://github.com/new?owner=bigugiro&name=bigu&visibility=private>
+2. Confirmar: **owner=bigugiro · name=bigu · Private · SEM** README/gitignore/license
+3. Clicar **Create**
 
-Rodar no diretório do projeto:
+### Opção B — Atualizar permissões do token
+GitHub → Settings → Developer settings → Personal access tokens → Fine-grained → editar token → Account permissions → **Administration: Read and write**.
 
-```powershell
-git remote add origin https://bigugiro:$env:GITHUB_TOKEN@github.com/bigugiro/bigu.git
-git push -u origin main
-```
-
-(O token usado para push só precisa de `Contents: write` no repo, que ele já tem por padrão em fine-grained.)
-
-Ou rode o helper:
+### Depois (1 comando)
 ```powershell
 ./scripts/git-push.ps1
 ```
+(O script adiciona o token apenas para o push e limpa do remote ao terminar.)
 
-### 3) Smoke test do fluxo de auth
+---
 
-1. `npm run dev`
-2. Em http://localhost:3000 → clicar "Começar grátis"
-3. Criar conta → verificar email de confirmação chega (Supabase Auth → Logs se não chegar; em dev o email do Supabase é rate-limited e pode demorar)
-4. Após clicar no link, deveria cair em `/onboarding`
-5. Preencher empresa → deveria cair em `/app`
-6. Conferir no SQL Editor do Supabase: `select * from public.usuarios; select * from public.empresas; select * from public.membros;`
+## Próximos passos sugeridos (próxima sessão)
 
-### 4) Roadmap fase 2 (próxima sessão)
+### Validar end-to-end
+1. `npm run dev` → http://localhost:3000
+2. Clicar "Começar grátis" → criar conta → confirmar pelo link de email
+3. Cadastrar empresa em `/onboarding` → cair em `/app`
+4. Em `/app/estoque/novo` cadastrar 1 produto
+5. Em `/app/estoque/[id]` adicionar 1-2 grades com saldo
+6. Em `/app/anuncios/novo` criar 1 anúncio → publicar
+7. Verificar no SQL Editor: `select * from public.anuncios_publicos;` (deve aparecer o anúncio ativo)
+8. Logar com outro usuário e tentar ver os dados do primeiro — RLS deve esconder.
 
-- Catálogo & estoque (3.2 do doc): produtos/grades/estoque + RLS
-- Anúncios (3.3): tipos avulsa/kit/lote/combo + busca
-- Telas em `/app/estoque` e `/app/anuncios`
-- Storage Supabase para `produto_midias`
+### Configurações Supabase pendentes
+- **Auth → URL Configuration**: setar Site URL = `http://localhost:3000` (dev) e adicionar URL de produção (Vercel) à redirect allow list
+- **Auth → Email templates**: garantir que o link de confirmação usa `{{ .RedirectTo }}` (default já faz)
+- Em produção: configurar SMTP próprio (Supabase tem rate limit de 4 emails/h no plano free)
+- **Gerar tipos TS** (quando schema estabilizar):
+  ```powershell
+  npx supabase gen types typescript --project-id ulevoabitxamnyjgypkh > src/lib/supabase/types.ts
+  ```
+  E voltar a passar `<Database>` para os clients em `src/lib/supabase/{client,server,middleware}.ts`.
 
-## Roadmap (por risco/valor)
-0. ✅ Landing validação
-1. ✅ Auth + cadastro empresa + RLS multi-tenant
-2. **Catálogo + anúncios + busca**  ← próximo
-3. Carrinho + pedido + PIX/split
-4. Módulo Encalhe + Índice de Liquidez (diferencial proprietário)
-5. ERP base (estoque/financeiro)
-6. Combos multi-fornecedor + frete consolidado
-7. PWA push + IA recomendação
-8+. Fintech via parceiro
+### Fase 3 (próxima fase do roadmap)
+- Carrinho, pedido, PIX/split (Pagar.me ou Mercado Pago) → tabelas 3.4–3.5 do doc
+- Webhook em Edge Function para confirmação de pagamento
 
-## Estrutura de arquivos
+### Outros itens prontos para encarar
+- **Mídias de produto** (Storage Supabase) — bucket público para `produto_midias`
+- **Catálogo público em `/catalogo`** (usar a view `anuncios_publicos`, com filtros por categoria/UF)
+- **Índice de Liquidez** (job pg_cron ou Edge Function) — calcular `score` 0–100 por produto e gravar em `indice_liquidez`
+- **Importação por planilha** (CSV/XLSX → produtos + grades + estoque)
+
+---
+
+## Estrutura do projeto
+
 ```
 src/
   app/
-    page.tsx                  # landing
-    layout.tsx                # root layout (fontes + theme)
-    globals.css               # Neon Reef tokens
-    login/                    # /login
-    signup/                   # /signup
-    auth/callback/route.ts    # exchange code for session
-    onboarding/               # /onboarding (cadastro empresa)
-    app/                      # /app (área autenticada — layout com sidebar)
+    page.tsx                              # landing
+    layout.tsx                            # root layout (fontes + tema)
+    globals.css                           # tokens Neon Reef
+    login/{page,LoginForm}.tsx
+    signup/{page,SignupForm}.tsx
+    auth/callback/route.ts                # exchange code for session
+    onboarding/{page,OnboardingForm}.tsx  # cadastro empresa
+    app/
+      layout.tsx                          # sidebar + guard
+      page.tsx                            # dashboard placeholder
+      estoque/{page,novo/page,novo/NovoProdutoForm,[id]/page,[id]/NovaGradeForm}.tsx
+      anuncios/{page,novo/page,novo/NovoAnuncioForm}.tsx
     actions/
-      auth.ts                 # signup/login/logout server actions
-      empresa.ts              # criar empresa server action
+      auth.ts            # signup/login/logout
+      empresa.ts         # cadastro empresa
+      produto.ts         # criar produto
+      grade.ts           # criar grade + estoque inicial
+      anuncio.ts         # criar/publicar/pausar anúncio
   components/
     brand/Logo.tsx
     ui/{button,input,label,card}.tsx
   lib/
     supabase/{client,server,middleware,types}.ts
-    utils.ts                  # cn()
-  middleware.ts               # Next middleware (delega para supabase/middleware)
+    empresa.ts                            # getEmpresaAtiva()
+    utils.ts                              # cn()
+  middleware.ts                           # delega para supabase/middleware
 supabase/
-  migrations/20260604000001_init_identity.sql
+  migrations/
+    20260604000001_init_identity.sql
+    20260604000002_init_catalog.sql
+    20260604000003_init_anuncios.sql
 scripts/
-  db-migrate.mjs              # node scripts/db-migrate.mjs
-  db-check.mjs                # node scripts/db-check.mjs
+  db-migrate.mjs db-check.mjs git-push.ps1
 brand/
-  ARQUITETURA_BIGU.md         # schema completo + roadmap
-  bigu_brandkit.png
-  ...
+  ARQUITETURA_BIGU.md  bigu_brandkit.png  ...
 ```
 
-## Plano completo
+## Roadmap (status)
+
+0. ✅ Landing validação
+1. ✅ Auth + cadastro empresa + RLS multi-tenant
+2. ✅ Catálogo + estoque + anúncios (busca pública ainda pendente)
+3. ⏭️ **Carrinho + pedido + PIX/split**
+4. Módulo Encalhe + Índice de Liquidez
+5. ERP base (financeiro)
+6. Combos multi-fornecedor + frete consolidado
+7. PWA push + IA recomendação
+8+. Fintech via parceiro
+
+## Plano completo (revisão original)
 `C:\Users\isaia\.claude\plans\splendid-pondering-widget.md`
