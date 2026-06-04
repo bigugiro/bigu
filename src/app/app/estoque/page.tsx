@@ -76,9 +76,21 @@ export default async function EstoquePage() {
                 status: string;
                 preco_tabela: number | null;
               }) => (
-                <tr key={p.id} className="hover:bg-muted/40">
-                  <td className="px-5 py-3 font-mono text-cloud/70">{p.sku}</td>
-                  <td className="px-5 py-3 text-cloud">{p.titulo}</td>
+                <tr
+                  key={p.id}
+                  className="cursor-pointer hover:bg-muted/40"
+                  onClick={undefined}
+                >
+                  <td className="px-5 py-3 font-mono text-cloud/70">
+                    <Link href={`/app/estoque/${p.id}`} className="block">
+                      {p.sku}
+                    </Link>
+                  </td>
+                  <td className="px-5 py-3 text-cloud">
+                    <Link href={`/app/estoque/${p.id}`} className="block hover:text-teal">
+                      {p.titulo}
+                    </Link>
+                  </td>
                   <td className="px-5 py-3">
                     <span
                       className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-widest ${
