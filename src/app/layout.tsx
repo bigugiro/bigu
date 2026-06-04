@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { Bricolage_Grotesque, Instrument_Sans, DM_Mono } from "next/font/google";
+import "./globals.css";
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  weight: ["300", "400", "500"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Bigu — Estoque parado vira caixa",
+  description:
+    "Plataforma Nacional de Giro de Estoque da Moda. Transforme estoque parado em caixa; oportunidade em giro.",
+  metadataBase: new URL("https://bigu.com.br"),
+  openGraph: {
+    title: "Bigu — Estoque parado vira caixa",
+    description:
+      "Marketplace de giro de estoque para atacadistas e varejistas da moda.",
+    type: "website",
+    locale: "pt_BR",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="pt-BR"
+      className={`${bricolage.variable} ${instrumentSans.variable} ${dmMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        {children}
+      </body>
+    </html>
+  );
+}

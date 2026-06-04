@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Bigu — Neon Reef
+   Teal #00E0C7 (primária) · Magenta #FF2D78 (acento)
+   Violet #7C5CFF (apoio) · Ink #0B1020 (base) · Cloud #EAEDF5 (texto)
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Brand */
+  --teal: #00e0c7;
+  --teal-600: #00b8a3;
+  --magenta: #ff2d78;
+  --violet: #7c5cff;
+  --ink: #0b1020;
+  --ink-2: #111733;
+  --cloud: #eaedf5;
+  --muted: #8a93b2;
+
+  /* Semantic (shadcn-style) — default dark */
+  --background: var(--ink);
+  --foreground: var(--cloud);
+  --card: var(--ink-2);
+  --card-foreground: var(--cloud);
+  --popover: var(--ink-2);
+  --popover-foreground: var(--cloud);
+  --primary: var(--teal);
+  --primary-foreground: #00251f;
+  --secondary: #1a2247;
+  --secondary-foreground: var(--cloud);
+  --muted-bg: #161c3a;
+  --muted-foreground: var(--muted);
+  --accent: var(--magenta);
+  --accent-foreground: #2a0010;
+  --destructive: #ff5470;
+  --destructive-foreground: #2a0010;
+  --border: rgba(234, 237, 245, 0.10);
+  --input: rgba(234, 237, 245, 0.10);
+  --ring: var(--teal);
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-bg);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-teal: var(--teal);
+  --color-magenta: var(--magenta);
+  --color-violet: var(--violet);
+  --color-ink: var(--ink);
+  --color-cloud: var(--cloud);
+
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-dm-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+code,
+kbd,
+.tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neon glows usados em destaques (CTAs, anel da logo) */
+.glow-teal {
+  box-shadow: 0 0 0 1px rgba(0, 224, 199, 0.35),
+    0 8px 40px -8px rgba(0, 224, 199, 0.45);
+}
+.glow-magenta {
+  box-shadow: 0 0 0 1px rgba(255, 45, 120, 0.35),
+    0 8px 40px -8px rgba(255, 45, 120, 0.45);
+}
+
+/* Background "reef" sutil para hero */
+.reef-bg {
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgba(124, 92, 255, 0.18) 0%, transparent 60%),
+    radial-gradient(40% 40% at 90% 10%, rgba(255, 45, 120, 0.14) 0%, transparent 60%),
+    radial-gradient(80% 60% at 50% 100%, rgba(0, 224, 199, 0.12) 0%, transparent 60%),
+    var(--ink);
+}
