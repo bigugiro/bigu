@@ -47,6 +47,16 @@ Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 - Links na landing (nav "Catálogo" + botão "Ver catálogo de ofertas")
 - Helpers em `src/lib/format.ts` (fmtBRL, labels de motivo/tipo)
 
+### ✅ Fase 5 — Financeiro (ERP base)
+- Migration `20260605000003_financeiro.sql`:
+  - Enums `lancamento_tipo`/`lancamento_status`/`lancamento_origem`, tabela `lancamentos`
+  - RLS por empresa (insert/update livres; delete só `origem='manual'`)
+  - **Trigger `lancamentos_do_pedido`** em `pedidos.status` (after update): pago→cria receita prevista por fornecedor; entregue→baixa para pago; cancelado→cancela previstas
+- Telas:
+  - `/app/financeiro` — totalizadores (a receber/recebido/a pagar/pago), saldos realizado/previsto, navegação por mês, lista com inline "Marcar pago" e remoção de manuais
+  - Form `NovoLancamentoForm` (receita/despesa, previsto/pago, competência)
+- Server Actions: `criarLancamentoAction`, `pagarLancamentoAction`, `removerLancamentoAction`
+
 ### ✅ Fase 4 — Encalhe + Índice de Liquidez
 - Migration `20260605000002_indice_liquidez.sql`:
   - Enum `liquidez_zona` (saudavel/atencao/encalhe), tabela `indice_liquidez` (PK produto_id), RLS por empresa
@@ -195,6 +205,7 @@ supabase/
     20260604000006_init_pedidos.sql
     20260605000001_pedido_transicoes.sql
     20260605000002_indice_liquidez.sql
+    20260605000003_financeiro.sql
 scripts/
   db-migrate.mjs db-check.mjs git-push.ps1
 brand/
@@ -208,8 +219,8 @@ brand/
 2. ✅ Catálogo + estoque + anúncios (busca pública ainda pendente)
 3. ✅ Carrinho + pedido + transições (PIX/split real ainda pendente)
 4. ✅ Módulo Encalhe + Índice de Liquidez (cron de recálculo automático pendente)
-5. ⏭️ **ERP base (financeiro)**
-6. Combos multi-fornecedor + frete consolidado
+5. ✅ ERP base (financeiro) — lançamentos + auto-receita de pedidos
+6. ⏭️ **Combos multi-fornecedor + frete consolidado**
 7. PWA push + IA recomendação
 8+. Fintech via parceiro
 
