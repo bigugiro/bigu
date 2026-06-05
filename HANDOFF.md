@@ -47,6 +47,21 @@ Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 - Links na landing (nav "Catálogo" + botão "Ver catálogo de ofertas")
 - Helpers em `src/lib/format.ts` (fmtBRL, labels de motivo/tipo)
 
+### ✅ Fase 7 — PWA + notificações + recomendações
+- Migration `20260605000005_notifs_recs.sql`:
+  - Enum `notif_tipo`, tabela `notificacoes` com RLS de leitura/update
+  - **Trigger `notifs_do_pedido`** em `pedidos.status` cria notif para comprador e fornecedores em pago/enviado/entregue
+  - RPC `marcar_notificacoes_lidas()` e `recomendacoes_para_empresa()` (ranqueia anúncios por score de liquidez do fornecedor)
+- PWA:
+  - `public/manifest.webmanifest` (start_url=/app, standalone, tema Ink)
+  - `metadata.manifest` + `appleWebApp` + `viewport.themeColor` no root layout
+  - Ícones PNG 192/512 ainda pendentes em `/public/icon-192.png` e `/public/icon-512.png`
+- Telas:
+  - `/app/notificacoes` com lista + marcar todas/uma como lida
+  - Sidebar: novo item Notificações com badge de não lidas, contador via NavItem
+  - Dashboard: faixa "Recomendados para você" usando a RPC
+- Server Actions: `marcarTodasLidasAction`, `marcarLidaAction`
+
 ### ✅ Fase 6 — Combos multi-fornecedor
 - Migration `20260605000004_combos.sql`:
   - Enum `combo_status`, tabelas `combos` e `combo_itens` com RLS dupla (dono CRUD + select público dos ativos)
@@ -219,6 +234,7 @@ supabase/
     20260605000002_indice_liquidez.sql
     20260605000003_financeiro.sql
     20260605000004_combos.sql
+    20260605000005_notifs_recs.sql
 scripts/
   db-migrate.mjs db-check.mjs git-push.ps1
 brand/
@@ -234,8 +250,8 @@ brand/
 4. ✅ Módulo Encalhe + Índice de Liquidez (cron de recálculo automático pendente)
 5. ✅ ERP base (financeiro) — lançamentos + auto-receita de pedidos
 6. ✅ Combos multi-fornecedor (frete consolidado pendente)
-7. ⏭️ **PWA push + IA recomendação**
-8+. Fintech via parceiro
+7. ✅ PWA installable + notificações in-app + recomendações (web push real pendente)
+8. ⏭️ **Fintech via parceiro (BaaS)**
 
 ## Plano completo (revisão original)
 `C:\Users\isaia\.claude\plans\splendid-pondering-widget.md`

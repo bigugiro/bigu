@@ -26,6 +26,12 @@ export const metadata: Metadata = {
   description:
     "Plataforma Nacional de Giro de Estoque da Moda. Transforme estoque parado em caixa; oportunidade em giro.",
   metadataBase: new URL("https://bigu.com.br"),
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Bigu",
+  },
   openGraph: {
     title: "Bigu — Estoque parado vira caixa",
     description:
@@ -33,6 +39,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
   },
+};
+
+export const viewport = {
+  themeColor: "#0B1020",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 export default function RootLayout({

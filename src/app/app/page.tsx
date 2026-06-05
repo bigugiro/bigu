@@ -8,6 +8,7 @@ import {
   Sparkles,
   Store,
   Tag,
+  Wand2,
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
@@ -57,6 +58,17 @@ export default async function AppHome() {
     .select("id, titulo, preco, status, created_at")
     .order("created_at", { ascending: false })
     .limit(5);
+
+  // Recomendações
+  const { data: recsRaw } = await supabase.rpc("recomendacoes_para_empresa");
+  const recs = (recsRaw ?? []) as Array<{
+    anuncio_id: string;
+    titulo: string;
+    preco: number;
+    desconto_pct: number;
+    fornecedor_nome: string | null;
+    motivo: string;
+  }>;
 
   const semDados = (nProdutos ?? 0) === 0;
 
@@ -127,6 +139,51 @@ export default async function AppHome() {
           />
         </div>
       </div>
+
+      {/* Recomendações */}
+      {recs.length > 0 && (
+        <div className="mt-10">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Wand2 className="size-4 text-magenta" />
+              <h2 className="font-display text-lg font-semibold text-cloud">
+                Recomendados para você
+              </h2>
+            </div>
+            <Link
+              href="/app/mercado"
+              className="inline-flex items-center gap-1 text-sm text-teal hover:underline"
+            >
+              Ver mercado <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {recs.map((r) => {
+              const precoFinal =
+                Number(r.preco) * (1 - Number(r.desconto_pct ?? 0) / 100);
+              return (
+                <div
+                  key={r.anuncio_id}
+                  className="rounded-2xl border border-border bg-card/60 p-4"
+                >
+                  <p className="text-[10px] uppercase tracking-widest text-magenta">
+                    {r.motivo}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-cloud truncate">
+                    {r.titulo}
+                  </p>
+                  <p className="mt-0.5 text-xs text-cloud/50 truncate">
+                    {r.fornecedor_nome ?? "Fornecedor"}
+                  </p>
+                  <p className="mt-3 font-mono text-lg tabular text-cloud">
+                    {fmtBRL(precoFinal)}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Recentes */}
       {recentes && recentes.length > 0 && (

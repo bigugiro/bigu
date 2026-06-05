@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
+  Bell,
   Boxes,
   Compass,
   Gauge,
@@ -43,6 +44,11 @@ export default async function AppLayout({
   const empresaNome =
     empresa?.nome_fantasia ?? empresa?.razao_social ?? "Empresa";
 
+  const { count: nNaoLidas } = await supabase
+    .from("notificacoes")
+    .select("*", { count: "exact", head: true })
+    .eq("lida", false);
+
   return (
     <div className="reef-bg flex-1 flex">
       <aside className="hidden lg:flex w-64 flex-col border-r border-border bg-ink/70 backdrop-blur-md">
@@ -55,6 +61,13 @@ export default async function AppLayout({
         </div>
         <nav className="flex-1 px-3 py-4 flex flex-col gap-1 text-sm">
           <NavItem href="/app" icon={<Compass className="size-4" />}>Visão geral</NavItem>
+          <NavItem
+            href="/app/notificacoes"
+            icon={<Bell className="size-4" />}
+            badge={nNaoLidas ?? 0}
+          >
+            Notificações
+          </NavItem>
           <p className="px-3 pt-3 pb-1 text-[10px] uppercase tracking-widest text-cloud/30">Vender</p>
           <NavItem href="/app/estoque" icon={<Boxes className="size-4" />}>Estoque</NavItem>
           <NavItem href="/app/anuncios" icon={<Tag className="size-4" />}>Anúncios</NavItem>
@@ -86,10 +99,12 @@ export default async function AppLayout({
 function NavItem({
   href,
   icon,
+  badge,
   children,
 }: {
   href: string;
   icon: React.ReactNode;
+  badge?: number;
   children: React.ReactNode;
 }) {
   return (
@@ -98,7 +113,12 @@ function NavItem({
       className="flex items-center gap-3 rounded-lg px-3 py-2 text-cloud/75 hover:bg-muted hover:text-cloud transition-colors"
     >
       {icon}
-      {children}
+      <span className="flex-1">{children}</span>
+      {badge && badge > 0 ? (
+        <span className="inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-magenta px-1.5 text-[10px] font-medium text-white">
+          {badge > 99 ? "99+" : badge}
+        </span>
+      ) : null}
     </Link>
   );
 }
