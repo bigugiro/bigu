@@ -1,6 +1,17 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Boxes, Compass, Gauge, LogOut, Settings, Tag, Wallet } from "lucide-react";
+import {
+  Boxes,
+  Compass,
+  Gauge,
+  LogOut,
+  Receipt,
+  Settings,
+  ShoppingCart,
+  Store,
+  Tag,
+  Wallet,
+} from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
 import { logoutAction } from "@/app/actions/auth";
@@ -43,8 +54,14 @@ export default async function AppLayout({
         </div>
         <nav className="flex-1 px-3 py-4 flex flex-col gap-1 text-sm">
           <NavItem href="/app" icon={<Compass className="size-4" />}>Visão geral</NavItem>
+          <p className="px-3 pt-3 pb-1 text-[10px] uppercase tracking-widest text-cloud/30">Vender</p>
           <NavItem href="/app/estoque" icon={<Boxes className="size-4" />}>Estoque</NavItem>
           <NavItem href="/app/anuncios" icon={<Tag className="size-4" />}>Anúncios</NavItem>
+          <p className="px-3 pt-3 pb-1 text-[10px] uppercase tracking-widest text-cloud/30">Comprar</p>
+          <NavItem href="/app/mercado" icon={<Store className="size-4" />}>Mercado</NavItem>
+          <NavItem href="/app/carrinho" icon={<ShoppingCart className="size-4" />}>Carrinho</NavItem>
+          <NavItem href="/app/pedidos" icon={<Receipt className="size-4" />}>Pedidos</NavItem>
+          <p className="px-3 pt-3 pb-1 text-[10px] uppercase tracking-widest text-cloud/30">Gestão</p>
           <NavItem href="/app/liquidez" icon={<Gauge className="size-4" />}>Liquidez</NavItem>
           <NavItem href="/app/financeiro" icon={<Wallet className="size-4" />}>Financeiro</NavItem>
           <NavItem href="/app/config" icon={<Settings className="size-4" />}>Configurações</NavItem>
