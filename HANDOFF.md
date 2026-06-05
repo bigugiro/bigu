@@ -47,6 +47,18 @@ Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 - Links na landing (nav "Catálogo" + botão "Ver catálogo de ofertas")
 - Helpers em `src/lib/format.ts` (fmtBRL, labels de motivo/tipo)
 
+### ✅ Fase 8 — Carteira Bigu (stub fintech)
+- Migration `20260605000006_carteira.sql`:
+  - Enums `carteira_tipo`/`carteira_categoria`/`carteira_status`
+  - Tabela `carteiras` (saldo + chave PIX) e `transacoes_carteira` (histórico) com RLS
+  - **Trigger `creditar_venda_na_carteira`** em `lancamentos.status='pago' origem='pedido'` credita a empresa fornecedora
+  - RPC `solicitar_saque(valor, descricao)` debita reservando saldo + cria despesa prevista no financeiro; `cancelar_saque(id)` devolve saldo
+  - Integração com BaaS real (Dock/Swap/Pier) fica para sequência fora deste código
+- Telas:
+  - `/app/carteira` — saldo gigante, card de chave PIX, form de saque com validação client, extrato com badges
+  - Componentes `ChavePixForm` e `SacarForm` (client)
+  - Sidebar: novo item Carteira em "Gestão"
+
 ### ✅ Fase 7 — PWA + notificações + recomendações
 - Migration `20260605000005_notifs_recs.sql`:
   - Enum `notif_tipo`, tabela `notificacoes` com RLS de leitura/update
@@ -235,6 +247,7 @@ supabase/
     20260605000003_financeiro.sql
     20260605000004_combos.sql
     20260605000005_notifs_recs.sql
+    20260605000006_carteira.sql
 scripts/
   db-migrate.mjs db-check.mjs git-push.ps1
 brand/
@@ -251,7 +264,7 @@ brand/
 5. ✅ ERP base (financeiro) — lançamentos + auto-receita de pedidos
 6. ✅ Combos multi-fornecedor (frete consolidado pendente)
 7. ✅ PWA installable + notificações in-app + recomendações (web push real pendente)
-8. ⏭️ **Fintech via parceiro (BaaS)**
+8. ✅ Carteira Bigu (stub fintech: trigger credita venda paga, RPCs solicitar/cancelar saque) — integração BaaS real pendente
 
 ## Plano completo (revisão original)
 `C:\Users\isaia\.claude\plans\splendid-pondering-widget.md`

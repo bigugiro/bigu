@@ -7,6 +7,7 @@ import {
   Gauge,
   Layers,
   LogOut,
+  PiggyBank,
   Receipt,
   Settings,
   ShoppingCart,
@@ -79,6 +80,7 @@ export default async function AppLayout({
           <p className="px-3 pt-3 pb-1 text-[10px] uppercase tracking-widest text-cloud/30">Gestão</p>
           <NavItem href="/app/liquidez" icon={<Gauge className="size-4" />}>Liquidez</NavItem>
           <NavItem href="/app/financeiro" icon={<Wallet className="size-4" />}>Financeiro</NavItem>
+          <NavItem href="/app/carteira" icon={<PiggyBank className="size-4" />}>Carteira</NavItem>
           <NavItem href="/app/config" icon={<Settings className="size-4" />}>Configurações</NavItem>
         </nav>
         <form action={logoutAction} className="p-4 border-t border-border">
