@@ -47,6 +47,16 @@ Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 - Links na landing (nav "Catálogo" + botão "Ver catálogo de ofertas")
 - Helpers em `src/lib/format.ts` (fmtBRL, labels de motivo/tipo)
 
+### ✅ Fase 4 — Encalhe + Índice de Liquidez
+- Migration `20260605000002_indice_liquidez.sql`:
+  - Enum `liquidez_zona` (saudavel/atencao/encalhe), tabela `indice_liquidez` (PK produto_id), RLS por empresa
+  - **RPC `recalcular_liquidez_empresa()`** SECURITY DEFINER: calcula score 0-100 por produto combinando saldo total, dias sem movimento e saídas dos últimos 30 dias
+  - View `produtos_com_liquidez` (left join produto + indice) para o ranking
+- Telas:
+  - `/app/liquidez` — cards por zona, ranking pior-primeiro com ScoreBar visual e botão "Recalcular agora"
+  - `/app` dashboard: novo StatCard "Em encalhe" (4 colunas agora)
+- Server Action: `recalcularLiquidezAction`
+
 ### ✅ Fase 3 — Comercial (carrinho, pedidos, transições)
 - Migration `20260604000006_init_pedidos.sql`:
   - Tabelas: `carrinhos`, `carrinho_itens`, `pedidos` (com sequence `BG-000001`), `pedido_itens`
@@ -184,6 +194,7 @@ supabase/
     20260604000005_fix_criar_empresa.sql
     20260604000006_init_pedidos.sql
     20260605000001_pedido_transicoes.sql
+    20260605000002_indice_liquidez.sql
 scripts/
   db-migrate.mjs db-check.mjs git-push.ps1
 brand/
@@ -196,8 +207,8 @@ brand/
 1. ✅ Auth + cadastro empresa + RLS multi-tenant
 2. ✅ Catálogo + estoque + anúncios (busca pública ainda pendente)
 3. ✅ Carrinho + pedido + transições (PIX/split real ainda pendente)
-4. ⏭️ **Módulo Encalhe + Índice de Liquidez**
-5. ERP base (financeiro)
+4. ✅ Módulo Encalhe + Índice de Liquidez (cron de recálculo automático pendente)
+5. ⏭️ **ERP base (financeiro)**
 6. Combos multi-fornecedor + frete consolidado
 7. PWA push + IA recomendação
 8+. Fintech via parceiro

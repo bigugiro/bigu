@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowRight,
   Boxes,
   Gauge,
@@ -27,15 +28,23 @@ export default async function AppHome() {
     "por aí";
 
   // Métricas (RLS já escopa para a empresa do usuário)
-  const [{ count: nProdutos }, { count: nAnunciosAtivos }, { data: estoqueRows }] =
-    await Promise.all([
-      supabase.from("produtos").select("*", { count: "exact", head: true }),
-      supabase
-        .from("anuncios")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "ativo"),
-      supabase.from("estoque").select("saldo").limit(5000),
-    ]);
+  const [
+    { count: nProdutos },
+    { count: nAnunciosAtivos },
+    { data: estoqueRows },
+    { count: nEncalhe },
+  ] = await Promise.all([
+    supabase.from("produtos").select("*", { count: "exact", head: true }),
+    supabase
+      .from("anuncios")
+      .select("*", { count: "exact", head: true })
+      .eq("status", "ativo"),
+    supabase.from("estoque").select("saldo").limit(5000),
+    supabase
+      .from("indice_liquidez")
+      .select("*", { count: "exact", head: true })
+      .eq("zona", "encalhe"),
+  ]);
 
   const saldoTotal = (estoqueRows ?? []).reduce(
     (acc: number, r: { saldo: number }) => acc + (r.saldo ?? 0),
@@ -67,7 +76,7 @@ export default async function AppHome() {
       </p>
 
       {/* Métricas */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           icon={<Boxes className="size-5 text-teal" />}
           label="Produtos"
@@ -85,6 +94,12 @@ export default async function AppHome() {
           label="Peças em estoque"
           value={saldoTotal.toLocaleString("pt-BR")}
           href="/app/estoque"
+        />
+        <StatCard
+          icon={<AlertTriangle className="size-5 text-rose-300" />}
+          label="Em encalhe"
+          value={String(nEncalhe ?? 0)}
+          href="/app/liquidez"
         />
       </div>
 
