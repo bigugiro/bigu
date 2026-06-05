@@ -6,10 +6,9 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
 
-# Carrega GITHUB_TOKEN de .env.local
 $envFile = Join-Path $root ".env.local"
 if (-not (Test-Path $envFile)) {
-    Write-Error ".env.local não encontrado em $root"
+    Write-Error ".env.local nao encontrado em $root"
     exit 1
 }
 
@@ -21,7 +20,7 @@ foreach ($line in Get-Content $envFile) {
 }
 
 if (-not $token) {
-    Write-Error "GITHUB_TOKEN não encontrado em .env.local"
+    Write-Error "GITHUB_TOKEN nao encontrado em .env.local"
     exit 1
 }
 
@@ -29,19 +28,22 @@ $owner = "bigugiro"
 $repo  = "bigu"
 $remoteUrl = "https://${owner}:${token}@github.com/${owner}/${repo}.git"
 
-# Configura o remote (substitui se já existir)
 if ((git remote) -contains "origin") {
     git remote set-url origin $remoteUrl
 } else {
     git remote add origin $remoteUrl
 }
 
-Write-Host "→ Empurrando branch main para ${owner}/${repo}..."
+Write-Host "Empurrando branch main para ${owner}/${repo}..."
 git push -u origin main
+$exit = $LASTEXITCODE
 
-# Reescreve o remote sem o token, por segurança
+# Reescreve o remote sem o token, mesmo se o push falhar
 git remote set-url origin "https://github.com/${owner}/${repo}.git"
-Write-Host "✓ Push concluído. Remote sem token: $(git remote get-url origin)"
-Write-Host ""
-Write-Host "Próximos: configure as credenciais persistentes do GitHub (Credential Manager)"
-Write-Host "ou use 'gh auth login' para autenticar em pushes futuros."
+
+if ($exit -ne 0) {
+    Write-Error "Push falhou (exit $exit). Remote limpo."
+    exit $exit
+}
+
+Write-Host "OK. Remote sem token: $(git remote get-url origin)"

@@ -16,14 +16,16 @@ export async function criarEmpresaAction(
   formData: FormData,
 ): Promise<EmpresaState> {
   const razao_social = String(formData.get("razao_social") ?? "").trim();
-  const nome_fantasia = String(formData.get("nome_fantasia") ?? "").trim() || null;
+  const nome_fantasia =
+    String(formData.get("nome_fantasia") ?? "").trim() || null;
   const cnpj = onlyDigits(String(formData.get("cnpj") ?? ""));
   const tipo = String(formData.get("tipo") ?? "comprador") as
     | "fornecedor"
     | "comprador"
     | "ambos";
   const cidade = String(formData.get("cidade") ?? "").trim() || null;
-  const regiao_uf = String(formData.get("regiao_uf") ?? "").trim().toUpperCase() || null;
+  const regiao_uf =
+    String(formData.get("regiao_uf") ?? "").trim().toUpperCase() || null;
 
   if (!razao_social) return { error: "Informe a razão social." };
   if (cnpj && cnpj.length !== 14) return { error: "CNPJ deve ter 14 dígitos." };
@@ -37,56 +39,17 @@ export async function criarEmpresaAction(
   } = await supabase.auth.getUser();
   if (!user) return { error: "Sessão expirada. Entre novamente." };
 
-  // Garante registro em public.usuarios (trigger já cria, mas se falhou idempotente)
-  const { data: usuarioRow, error: uerr } = await supabase
-    .from("usuarios")
-    .select("id")
-    .eq("auth_uid", user.id)
-    .maybeSingle();
-  if (uerr) return { error: uerr.message };
-
-  let usuarioId = usuarioRow?.id;
-  if (!usuarioId) {
-    const { data: inserted, error: ierr } = await supabase
-      .from("usuarios")
-      .insert({
-        auth_uid: user.id,
-        nome:
-          (user.user_metadata?.nome as string | undefined) ??
-          user.email?.split("@")[0] ??
-          "Usuário",
-        email: user.email!,
-      })
-      .select("id")
-      .single();
-    if (ierr) return { error: ierr.message };
-    usuarioId = inserted.id;
-  }
-
-  // Cria empresa
-  const { data: empresa, error: eerr } = await supabase
-    .from("empresas")
-    .insert({
-      razao_social,
-      nome_fantasia,
-      cnpj: cnpj || null,
-      tipo,
-      cidade,
-      regiao_uf,
-      status: "ativa",
-    })
-    .select("id")
-    .single();
-  if (eerr) return { error: eerr.message };
-
-  // Cria membro owner
-  const { error: merr } = await supabase.from("membros").insert({
-    empresa_id: empresa.id,
-    usuario_id: usuarioId,
-    papel: "owner",
-    status: "ativo",
+  // Cria empresa + membro owner atomicamente (SECURITY DEFINER),
+  // evitando o impasse de RLS no RETURNING do insert.
+  const { error } = await supabase.rpc("criar_empresa_com_owner", {
+    p_razao_social: razao_social,
+    p_nome_fantasia: nome_fantasia,
+    p_cnpj: cnpj || null,
+    p_tipo: tipo,
+    p_cidade: cidade,
+    p_regiao_uf: regiao_uf,
   });
-  if (merr) return { error: merr.message };
+  if (error) return { error: error.message };
 
   revalidatePath("/app", "layout");
   redirect("/app");
