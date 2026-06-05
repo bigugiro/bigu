@@ -4,6 +4,7 @@ import {
   Boxes,
   Compass,
   Gauge,
+  Layers,
   LogOut,
   Receipt,
   Settings,
@@ -57,6 +58,7 @@ export default async function AppLayout({
           <p className="px-3 pt-3 pb-1 text-[10px] uppercase tracking-widest text-cloud/30">Vender</p>
           <NavItem href="/app/estoque" icon={<Boxes className="size-4" />}>Estoque</NavItem>
           <NavItem href="/app/anuncios" icon={<Tag className="size-4" />}>Anúncios</NavItem>
+          <NavItem href="/app/combos" icon={<Layers className="size-4" />}>Combos</NavItem>
           <p className="px-3 pt-3 pb-1 text-[10px] uppercase tracking-widest text-cloud/30">Comprar</p>
           <NavItem href="/app/mercado" icon={<Store className="size-4" />}>Mercado</NavItem>
           <NavItem href="/app/carrinho" icon={<ShoppingCart className="size-4" />}>Carrinho</NavItem>

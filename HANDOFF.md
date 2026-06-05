@@ -47,6 +47,18 @@ Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 - Links na landing (nav "Catálogo" + botão "Ver catálogo de ofertas")
 - Helpers em `src/lib/format.ts` (fmtBRL, labels de motivo/tipo)
 
+### ✅ Fase 6 — Combos multi-fornecedor
+- Migration `20260605000004_combos.sql`:
+  - Enum `combo_status`, tabelas `combos` e `combo_itens` com RLS dupla (dono CRUD + select público dos ativos)
+  - View `combos_publicos` com `qtd_itens`/`qtd_fornecedores`/`preco_total`/`preco_com_desconto`
+  - RPCs `publicar_combo` (exige ≥2 itens), `pausar_combo`, `adicionar_combo_ao_carrinho` (expande nos componentes aplicando o desconto do combo)
+- Telas:
+  - `/app/combos` lista, `/app/combos/novo` com seletor multi-anúncio (meus + outros fornecedores) e cálculo de preço final live, `/app/combos/[id]` detalhe com publicar/pausar
+  - `/app/mercado` ganhou faixa "Combos multi-fornecedor" no topo com botão Adicionar combo
+  - Sidebar: novo item Combos em "Vender"
+- Server Actions: `criarCombo`, `publicarCombo`, `pausarCombo`, `adicionarComboAoCarrinho`
+- Frete consolidado por fornecedor fica como follow-up (Fase 6.x)
+
 ### ✅ Fase 5 — Financeiro (ERP base)
 - Migration `20260605000003_financeiro.sql`:
   - Enums `lancamento_tipo`/`lancamento_status`/`lancamento_origem`, tabela `lancamentos`
@@ -206,6 +218,7 @@ supabase/
     20260605000001_pedido_transicoes.sql
     20260605000002_indice_liquidez.sql
     20260605000003_financeiro.sql
+    20260605000004_combos.sql
 scripts/
   db-migrate.mjs db-check.mjs git-push.ps1
 brand/
@@ -220,8 +233,8 @@ brand/
 3. ✅ Carrinho + pedido + transições (PIX/split real ainda pendente)
 4. ✅ Módulo Encalhe + Índice de Liquidez (cron de recálculo automático pendente)
 5. ✅ ERP base (financeiro) — lançamentos + auto-receita de pedidos
-6. ⏭️ **Combos multi-fornecedor + frete consolidado**
-7. PWA push + IA recomendação
+6. ✅ Combos multi-fornecedor (frete consolidado pendente)
+7. ⏭️ **PWA push + IA recomendação**
 8+. Fintech via parceiro
 
 ## Plano completo (revisão original)
