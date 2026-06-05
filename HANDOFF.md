@@ -47,6 +47,21 @@ Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 - Links na landing (nav "Catálogo" + botão "Ver catálogo de ofertas")
 - Helpers em `src/lib/format.ts` (fmtBRL, labels de motivo/tipo)
 
+### ✅ Fase 3 — Comercial (carrinho, pedidos, transições)
+- Migration `20260604000006_init_pedidos.sql`:
+  - Tabelas: `carrinhos`, `carrinho_itens`, `pedidos` (com sequence `BG-000001`), `pedido_itens`
+  - 5 RLS policies (comprador vê seus carrinhos/pedidos; fornecedor vê pedidos onde tem itens)
+  - **RPC `finalizar_pedido(p_carrinho_id, p_forma_pagamento)`** SECURITY DEFINER: cria pedido + copia itens resolvendo fornecedor pelo `anuncios.empresa_id` (split de marketplace)
+- Migration `20260605000001_pedido_transicoes.sql`:
+  - Helpers `eh_comprador_do_pedido()`, `eh_fornecedor_do_pedido()`
+  - RPCs `simular_pagamento_pedido`, `marcar_em_separacao`, `marcar_enviado`, `marcar_entregue`, `cancelar_pedido` — cada uma valida papel + status atual via `for update`
+- Telas:
+  - `/app/mercado` — vitrine de anúncios de outros fornecedores com AddToCart inline
+  - `/app/carrinho` — revisão de itens, remoção, finalização
+  - `/app/pedidos` — lista de pedidos (comprador OU fornecedor pela RLS)
+  - `/app/pedidos/[id]` — detalhe com split por fornecedor, badges Comprador/Fornecedor, e ações contextuais (Simular PIX, Em separação, Enviado, Confirmar recebimento, Cancelar)
+- Server Actions: `adicionar/atualizar/removerItem`, `finalizarPedido`, `simular/marcar*/cancelar`
+
 ### ✅ Fase 2 — Catálogo + estoque + anúncios
 - Migration `20260604000002_init_catalog.sql`:
   - Tabelas: `categorias` (com seed top-level), `colecoes`, `produtos`, `produto_midias`, `grades`, `estoque`, `estoque_mov`, `inventarios`, `inventario_itens`
@@ -114,9 +129,12 @@ GitHub → Settings → Developer settings → Personal access tokens → Fine-g
   ```
   E voltar a passar `<Database>` para os clients em `src/lib/supabase/{client,server,middleware}.ts`.
 
-### Fase 3 (próxima fase do roadmap)
-- Carrinho, pedido, PIX/split (Pagar.me ou Mercado Pago) → tabelas 3.4–3.5 do doc
-- Webhook em Edge Function para confirmação de pagamento
+### Fase 3.x — restante (próximo da fila)
+- **Gateway PIX real** (Pagar.me ou Mercado Pago) substituindo `simular_pagamento_pedido`
+- **Webhook Edge Function** para confirmação automática + split por fornecedor
+- **Baixa de estoque** no `finalizar_pedido` (precisa de seleção de grade no AddToCart antes — anúncios hoje são por produto)
+- **Status por fornecedor** quando o pedido tem split (hoje status é macro do pedido)
+- **Frete real** (cálculo + rastreio) — placeholder atual `frete = 0`
 
 ### Outros itens prontos para encarar
 - **Mídias de produto** (Storage Supabase) — bucket público para `produto_midias`
@@ -162,6 +180,10 @@ supabase/
     20260604000001_init_identity.sql
     20260604000002_init_catalog.sql
     20260604000003_init_anuncios.sql
+    20260604000004_fn_criar_empresa.sql
+    20260604000005_fix_criar_empresa.sql
+    20260604000006_init_pedidos.sql
+    20260605000001_pedido_transicoes.sql
 scripts/
   db-migrate.mjs db-check.mjs git-push.ps1
 brand/
@@ -173,8 +195,8 @@ brand/
 0. ✅ Landing validação
 1. ✅ Auth + cadastro empresa + RLS multi-tenant
 2. ✅ Catálogo + estoque + anúncios (busca pública ainda pendente)
-3. ⏭️ **Carrinho + pedido + PIX/split**
-4. Módulo Encalhe + Índice de Liquidez
+3. ✅ Carrinho + pedido + transições (PIX/split real ainda pendente)
+4. ⏭️ **Módulo Encalhe + Índice de Liquidez**
 5. ERP base (financeiro)
 6. Combos multi-fornecedor + frete consolidado
 7. PWA push + IA recomendação
