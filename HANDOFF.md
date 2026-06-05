@@ -47,6 +47,15 @@ Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 - Links na landing (nav "Catálogo" + botão "Ver catálogo de ofertas")
 - Helpers em `src/lib/format.ts` (fmtBRL, labels de motivo/tipo)
 
+### ✅ Polimento pós-roadmap — ícones, cron, Vercel
+- **Ícones PWA**: `scripts/gen-icons.mjs` gera 5 PNGs (192/512/180/32/16) do Giro Ring via sharp; arquivos commitados em `/public`; `metadata.icons` configurado no root layout
+- **pg_cron de liquidez** (migration `20260605000007_cron_liquidez.sql`):
+  - Função `recalcular_liquidez_todas_empresas()` (sem auth.uid, itera tudo)
+  - Função `notificar_encalhe()` cria notif uma vez por semana por produto
+  - Schedule `bigu_recalc_liquidez` rodando 06:30 UTC (≈03:30 BRT) — extension `pg_cron` habilitada
+- **vercel.json**: framework nextjs, região `gru1` (São Paulo), headers de cache para manifest/ícones
+- `npm run build` 100% verde: 23 rotas (todas dinâmicas)
+
 ### ✅ Fase 8 — Carteira Bigu (stub fintech)
 - Migration `20260605000006_carteira.sql`:
   - Enums `carteira_tipo`/`carteira_categoria`/`carteira_status`
@@ -248,6 +257,7 @@ supabase/
     20260605000004_combos.sql
     20260605000005_notifs_recs.sql
     20260605000006_carteira.sql
+    20260605000007_cron_liquidez.sql
 scripts/
   db-migrate.mjs db-check.mjs git-push.ps1
 brand/
