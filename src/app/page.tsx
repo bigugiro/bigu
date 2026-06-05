@@ -23,6 +23,7 @@ export default function Home() {
             <Logo size={28} withWordmark />
           </Link>
           <nav className="hidden gap-8 text-sm text-cloud/70 md:flex">
+            <Link href="/catalogo" className="hover:text-cloud">Catálogo</Link>
             <a href="#para-quem" className="hover:text-cloud">Para quem é</a>
             <a href="#indice" className="hover:text-cloud">Índice de Liquidez</a>
             <a href="#como-funciona" className="hover:text-cloud">Como funciona</a>
@@ -70,9 +71,9 @@ export default function Home() {
                 <ArrowRight />
               </Button>
             </Link>
-            <Link href="/signup?tipo=comprador">
+            <Link href="/catalogo">
               <Button size="lg" variant="outline">
-                Quero comprar com margem
+                Ver catálogo de ofertas
               </Button>
             </Link>
           </div>

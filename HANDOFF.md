@@ -41,6 +41,12 @@ Tagline: *"Estoque parado vira caixa. Oportunidade vira giro."*
 - `/login` + middleware Next protege `/app/*` e `/onboarding`
 - `/app` layout com sidebar (Estoque, Anúncios, Liquidez, Financeiro, Config, Sair)
 
+### ✅ Catálogo público `/catalogo`
+- `/catalogo` — vitrine pública (sem login) lendo a view `anuncios_publicos`; filtros por busca (título), UF e motivo; cards com preço/desconto/fornecedor
+- `/catalogo/[id]` — página de detalhe do anúncio com CTA "criar conta para comprar"
+- Links na landing (nav "Catálogo" + botão "Ver catálogo de ofertas")
+- Helpers em `src/lib/format.ts` (fmtBRL, labels de motivo/tipo)
+
 ### ✅ Fase 2 — Catálogo + estoque + anúncios
 - Migration `20260604000002_init_catalog.sql`:
   - Tabelas: `categorias` (com seed top-level), `colecoes`, `produtos`, `produto_midias`, `grades`, `estoque`, `estoque_mov`, `inventarios`, `inventario_itens`
