@@ -44,7 +44,7 @@ src/app/actions/        # Server Actions (auth, empresa)
 src/components/ui/      # button, input, label, card (shadcn-style)
 src/components/brand/   # Logo, etc.
 src/lib/supabase/       # client/server/middleware
-src/middleware.ts       # refresca sessão + guarda /app
+src/proxy.ts            # refresca sessão + guarda /app
 supabase/migrations/    # SQL versionado
 scripts/                # db-migrate, db-check, git-push
 brand/                  # arte do brand kit + doc de arquitetura

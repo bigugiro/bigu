@@ -242,7 +242,7 @@ src/
     supabase/{client,server,middleware,types}.ts
     empresa.ts                            # getEmpresaAtiva()
     utils.ts                              # cn()
-  middleware.ts                           # delega para supabase/middleware
+  proxy.ts                                # delega para supabase/middleware (Next 16: middleware→proxy)
 supabase/
   migrations/
     20260604000001_init_identity.sql
