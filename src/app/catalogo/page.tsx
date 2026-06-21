@@ -63,7 +63,7 @@ export default async function CatalogoPage({
       <header className="sticky top-0 z-30 backdrop-blur-md bg-ink/70 border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" aria-label="Bigugiro">
-            <Logo size={28} withWordmark />
+            <Logo size="md" withWordmark />
           </Link>
           <nav className="flex items-center gap-3">
             <Link href="/login">
@@ -200,7 +200,7 @@ export default async function CatalogoPage({
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-8 text-xs text-cloud/50">
           <div className="flex items-center gap-2">
-            <Logo size={20} />
+            <Logo size="sm" />
             <span>© {new Date().getFullYear()} Bigugiro</span>
           </div>
           <Link href="/" className="hover:text-cloud">Voltar ao início</Link>

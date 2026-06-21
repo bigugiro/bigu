@@ -16,7 +16,7 @@ export default async function LoginPage({
     <div className="reef-bg flex-1 flex items-center justify-center px-6 py-16">
       <div className="w-full max-w-md">
         <Link href="/" className="inline-flex">
-          <Logo size={28} withWordmark />
+          <Logo size="md" withWordmark />
         </Link>
         <h1 className="font-display mt-10 text-3xl font-semibold tracking-tight text-cloud">
           Entrar no Bigugiro

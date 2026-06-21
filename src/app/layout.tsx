@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, DM_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, DM_Mono, Plus_Jakarta_Sans, Fredoka } from "next/font/google";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -24,6 +24,13 @@ const dmMono = DM_Mono({
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   weight: ["800"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
+  weight: ["400"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -72,7 +79,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${bricolage.variable} ${instrumentSans.variable} ${dmMono.variable} ${plusJakarta.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${instrumentSans.variable} ${dmMono.variable} ${plusJakarta.variable} ${fredoka.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

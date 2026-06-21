@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   Bell,
@@ -54,7 +54,7 @@ export default async function AppLayout({
     <div className="reef-bg flex-1 flex">
       <aside className="hidden lg:flex w-64 flex-col border-r border-border bg-ink/70 backdrop-blur-md">
         <div className="px-6 py-5 border-b border-border">
-          <Link href="/app"><Logo size={26} withWordmark /></Link>
+          <Link href="/app"><Logo size="md" withWordmark /></Link>
         </div>
         <div className="px-6 py-4 border-b border-border">
           <p className="text-xs uppercase tracking-widest text-cloud/50">Empresa</p>

@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
 import { Logo } from "@/components/brand/Logo";
@@ -23,7 +23,7 @@ export default async function OnboardingPage() {
   return (
     <div className="reef-bg flex-1 flex items-center justify-center px-6 py-16">
       <div className="w-full max-w-xl">
-        <Logo size={28} withWordmark />
+        <Logo size="md" withWordmark />
         <h1 className="font-display mt-10 text-3xl font-semibold tracking-tight text-cloud">
           Cadastre sua empresa
         </h1>

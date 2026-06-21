@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, ShieldCheck, Store } from "lucide-react";
 
@@ -65,7 +65,7 @@ export default async function AnuncioPublicoPage({
       <header className="sticky top-0 z-30 backdrop-blur-md bg-ink/70 border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" aria-label="Bigugiro">
-            <Logo size={28} withWordmark />
+            <Logo size="md" withWordmark />
           </Link>
           <Link href="/signup">
             <Button size="sm">Criar conta para negociar</Button>
