@@ -40,10 +40,10 @@ export function Logo({ size = 32, withWordmark = false, className }: LogoProps) 
       </svg>
       {withWordmark && (
         <span
-          className="font-display text-xl font-semibold tracking-tight text-cloud"
+          className="font-display text-2xl font-semibold tracking-tight text-cloud"
           style={{ letterSpacing: "-0.04em" }}
         >
-          bigugiro
+          Bigugiro
         </span>
       )}
     </span>
