@@ -15,12 +15,12 @@ export function NovoProdutoForm() {
 
   return (
     <form action={formAction} className="mt-8 flex flex-col gap-5">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="flex flex-col gap-2">
           <Label htmlFor="sku">SKU</Label>
           <Input id="sku" name="sku" required placeholder="VEST-001" />
         </div>
-        <div className="col-span-2 flex flex-col gap-2">
+        <div className="sm:col-span-2 flex flex-col gap-2">
           <Label htmlFor="titulo">Título</Label>
           <Input id="titulo" name="titulo" required placeholder="Vestido midi viscose" />
         </div>
@@ -37,7 +37,7 @@ export function NovoProdutoForm() {
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="flex flex-col gap-2">
           <Label htmlFor="genero">Gênero</Label>
           <select

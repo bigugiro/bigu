@@ -12,6 +12,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand/Logo";
+import { LandingMobileMenu } from "@/components/LandingMobileMenu";
 
 export default function Home() {
   return (
@@ -29,15 +30,16 @@ export default function Home() {
             <a href="#como-funciona" className="hover:text-cloud">Como funciona</a>
           </nav>
           <div className="flex items-center gap-3">
-            <Link href="/login">
+            <Link href="/login" className="hidden md:block">
               <Button variant="ghost" size="sm">Entrar</Button>
             </Link>
-            <Link href="/signup">
+            <Link href="/signup" className="hidden md:block">
               <Button size="sm">
                 Começar grátis
                 <ArrowRight />
               </Button>
             </Link>
+            <LandingMobileMenu />
           </div>
         </div>
       </header>

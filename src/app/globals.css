@@ -115,6 +115,11 @@ kbd,
     0 8px 40px -8px rgba(132, 204, 22, 0.28);
 }
 
+/* Safe area para PWA instalado no iPhone (bottom tab bar) */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 /* Background suave com gradientes Índigo + Lima */
 .reef-bg {
   background:

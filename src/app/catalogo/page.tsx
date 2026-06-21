@@ -65,13 +65,14 @@ export default async function CatalogoPage({
           <Link href="/" aria-label="Bigugiro">
             <Logo size="md" withWordmark />
           </Link>
-          <nav className="flex items-center gap-3">
+          <nav className="flex items-center gap-2">
             <Link href="/login">
-              <Button variant="ghost" size="sm">Entrar</Button>
+              <Button variant="ghost" size="sm" className="hidden sm:inline-flex">Entrar</Button>
             </Link>
             <Link href="/signup">
               <Button size="sm">
-                Criar conta
+                <span className="hidden sm:inline">Criar conta</span>
+                <span className="sm:hidden">Cadastrar</span>
                 <ArrowRight />
               </Button>
             </Link>

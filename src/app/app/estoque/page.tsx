@@ -58,8 +58,8 @@ export default async function EstoquePage() {
       {!produtos || produtos.length === 0 ? (
         <EmptyState />
       ) : (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card/60">
-          <table className="w-full text-sm">
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-border bg-card/60">
+          <table className="w-full min-w-[480px] text-sm">
             <thead className="text-xs uppercase tracking-widest text-cloud/50 bg-ink/40">
               <tr>
                 <th className="px-5 py-3 text-left">SKU</th>

@@ -174,8 +174,8 @@ export default async function FinanceiroPage({
             </p>
           </div>
         ) : (
-          <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-card/60">
-            <table className="w-full text-sm">
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-border bg-card/60">
+            <table className="w-full min-w-[640px] text-sm">
               <thead className="bg-ink/40 text-xs uppercase tracking-widest text-cloud/50">
                 <tr>
                   <th className="px-5 py-3 text-left">Data</th>
