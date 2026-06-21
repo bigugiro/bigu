@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight, Filter, MapPin, Search, Store } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
@@ -62,7 +62,7 @@ export default async function CatalogoPage({
     <div className="reef-bg flex-1">
       <header className="sticky top-0 z-30 backdrop-blur-md bg-ink/70 border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" aria-label="Bigu">
+          <Link href="/" aria-label="Bigugiro">
             <Logo size={28} withWordmark />
           </Link>
           <nav className="flex items-center gap-3">
@@ -201,7 +201,7 @@ export default async function CatalogoPage({
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-8 text-xs text-cloud/50">
           <div className="flex items-center gap-2">
             <Logo size={20} />
-            <span>© {new Date().getFullYear()} Bigu</span>
+            <span>© {new Date().getFullYear()} Bigugiro</span>
           </div>
           <Link href="/" className="hover:text-cloud">Voltar ao início</Link>
         </div>

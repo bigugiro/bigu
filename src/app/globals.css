@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   Bigu — Neon Reef
-   Teal #00E0C7 (primária) · Magenta #FF2D78 (acento)
-   Violet #7C5CFF (apoio) · Ink #0B1020 (base) · Cloud #EAEDF5 (texto)
+   Bigugiro — Índigo + Lima
+   Índigo #3730A3 (primária) · Lima #84CC16 (acento/giro)
+   Índigo-500 #6366F1 (apoio) · Branco #F8F9FF (base) · Ink #1E1B4B (texto)
    ────────────────────────────────────────────────────────────── */
 
 :root {
   /* Brand */
-  --teal: #00e0c7;
-  --teal-600: #00b8a3;
-  --magenta: #ff2d78;
-  --violet: #7c5cff;
-  --ink: #0b1020;
-  --ink-2: #111733;
-  --cloud: #eaedf5;
-  --muted: #8a93b2;
+  --teal: #3730a3;
+  --teal-600: #312e81;
+  --magenta: #84cc16;
+  --violet: #6366f1;
+  --ink: #f8f9ff;
+  --ink-2: #ffffff;
+  --cloud: #1e1b4b;
+  --muted: #6b7280;
 
-  /* Semantic (shadcn-style) — default dark */
+  /* Semantic (shadcn-style) — light theme */
   --background: var(--ink);
   --foreground: var(--cloud);
   --card: var(--ink-2);
@@ -25,17 +25,17 @@
   --popover: var(--ink-2);
   --popover-foreground: var(--cloud);
   --primary: var(--teal);
-  --primary-foreground: #00251f;
-  --secondary: #1a2247;
-  --secondary-foreground: var(--cloud);
-  --muted-bg: #161c3a;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2ff;
+  --secondary-foreground: var(--teal);
+  --muted-bg: #f1f5f9;
   --muted-foreground: var(--muted);
   --accent: var(--magenta);
-  --accent-foreground: #2a0010;
-  --destructive: #ff5470;
-  --destructive-foreground: #2a0010;
-  --border: rgba(234, 237, 245, 0.10);
-  --input: rgba(234, 237, 245, 0.10);
+  --accent-foreground: #1a2e05;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgba(30, 27, 75, 0.12);
+  --input: rgba(30, 27, 75, 0.08);
   --ring: var(--teal);
 
   --radius: 0.75rem;
@@ -105,21 +105,21 @@ kbd,
   font-variant-numeric: tabular-nums;
 }
 
-/* Neon glows usados em destaques (CTAs, anel da logo) */
+/* Glows adaptados ao tema claro */
 .glow-teal {
-  box-shadow: 0 0 0 1px rgba(0, 224, 199, 0.35),
-    0 8px 40px -8px rgba(0, 224, 199, 0.45);
+  box-shadow: 0 0 0 1px rgba(55, 48, 163, 0.18),
+    0 8px 40px -8px rgba(55, 48, 163, 0.22);
 }
 .glow-magenta {
-  box-shadow: 0 0 0 1px rgba(255, 45, 120, 0.35),
-    0 8px 40px -8px rgba(255, 45, 120, 0.45);
+  box-shadow: 0 0 0 1px rgba(132, 204, 22, 0.30),
+    0 8px 40px -8px rgba(132, 204, 22, 0.28);
 }
 
-/* Background "reef" sutil para hero */
+/* Background suave com gradientes Índigo + Lima */
 .reef-bg {
   background:
-    radial-gradient(60% 50% at 20% 0%, rgba(124, 92, 255, 0.18) 0%, transparent 60%),
-    radial-gradient(40% 40% at 90% 10%, rgba(255, 45, 120, 0.14) 0%, transparent 60%),
-    radial-gradient(80% 60% at 50% 100%, rgba(0, 224, 199, 0.12) 0%, transparent 60%),
+    radial-gradient(60% 50% at 20% 0%, rgba(99, 102, 241, 0.10) 0%, transparent 60%),
+    radial-gradient(40% 40% at 90% 10%, rgba(132, 204, 22, 0.07) 0%, transparent 60%),
+    radial-gradient(80% 60% at 50% 100%, rgba(55, 48, 163, 0.07) 0%, transparent 60%),
     var(--ink);
 }

@@ -64,7 +64,7 @@ export default async function AnuncioPublicoPage({
     <div className="reef-bg flex-1">
       <header className="sticky top-0 z-30 backdrop-blur-md bg-ink/70 border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" aria-label="Bigu">
+          <Link href="/" aria-label="Bigugiro">
             <Logo size={28} withWordmark />
           </Link>
           <Link href="/signup">
@@ -149,7 +149,7 @@ export default async function AnuncioPublicoPage({
               )}
               <div className="mt-3 flex items-center gap-1.5 text-xs text-teal">
                 <ShieldCheck className="size-3.5" />
-                Fornecedor com cadastro ativo na Bigu
+                Fornecedor com cadastro ativo no Bigugiro
               </div>
             </div>
 

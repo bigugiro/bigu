@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRight,
   Boxes,
@@ -19,7 +19,7 @@ export default function Home() {
       {/* Nav */}
       <header className="sticky top-0 z-30 backdrop-blur-md bg-ink/70 border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" aria-label="Bigu">
+          <Link href="/" aria-label="Bigugiro">
             <Logo size={28} withWordmark />
           </Link>
           <nav className="hidden gap-8 text-sm text-cloud/70 md:flex">
@@ -59,7 +59,7 @@ export default function Home() {
           </h1>
 
           <p className="max-w-2xl text-lg leading-relaxed text-cloud/80">
-            Bigu conecta atacadistas com excesso de coleção a varejistas
+            Bigugiro conecta atacadistas com excesso de coleção a varejistas
             buscando margem. ERP gratuito, inteligência de giro proprietária e
             checkout PIX com split — tudo em um só lugar.
           </p>
@@ -119,7 +119,7 @@ export default function Home() {
               <p className="mt-5 text-cloud/80 leading-relaxed">
                 Cada produto recebe um <span className="tabular text-teal">score 0–100</span>{" "}
                 cruzando dias parado, giro recente, margem e sazonalidade.
-                Abaixo de 40, Bigu sugere automaticamente uma campanha de
+                Abaixo de 40, Bigugiro sugere automaticamente uma campanha de
                 liquidação. Você não adivinha mais o quê liquidar — você sabe.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -155,7 +155,7 @@ export default function Home() {
             n="02"
             icon={<Gauge />}
             title="Suba seu estoque"
-            body="Importe via ERP, planilha ou cadastre manualmente. Bigu calcula o Índice de Liquidez."
+            body="Importe via ERP, planilha ou cadastre manualmente. Bigugiro calcula o Índice de Liquidez."
           />
           <StepCard
             n="03"
@@ -191,7 +191,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-8 text-xs text-cloud/50">
           <div className="flex items-center gap-2">
             <Logo size={20} />
-            <span>© {new Date().getFullYear()} Bigu</span>
+            <span>© {new Date().getFullYear()} Bigugiro</span>
           </div>
           <div className="flex gap-6">
             <Link href="/login">Entrar</Link>

@@ -22,15 +22,15 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bigu — Estoque parado vira caixa",
+  title: "Bigugiro — Estoque parado vira caixa",
   description:
     "Plataforma Nacional de Giro de Estoque da Moda. Transforme estoque parado em caixa; oportunidade em giro.",
-  metadataBase: new URL("https://bigu.com.br"),
+  metadataBase: new URL("https://bigugiro.com.br"),
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
-    title: "Bigu",
+    statusBarStyle: "default",
+    title: "Bigugiro",
   },
   icons: {
     icon: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "Bigu — Estoque parado vira caixa",
+    title: "Bigugiro — Estoque parado vira caixa",
     description:
       "Marketplace de giro de estoque para atacadistas e varejistas da moda.",
     type: "website",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0B1020",
+  themeColor: "#3730A3",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,

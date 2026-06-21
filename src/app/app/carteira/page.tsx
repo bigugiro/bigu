@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArrowDownLeft,
   ArrowUpRight,
   Banknote,
@@ -68,7 +68,7 @@ export default async function CarteiraPage({
     <div className="max-w-5xl">
       <p className="text-xs uppercase tracking-widest text-cloud/50">Gestão</p>
       <h1 className="font-display mt-1 text-3xl font-semibold tracking-tight text-cloud">
-        Carteira Bigu
+        Carteira Bigugiro
       </h1>
       <p className="mt-1 text-sm text-cloud/70">
         Saldo creditado a cada venda entregue. Saque via PIX (stub — integração

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { Logo } from "@/components/brand/Logo";
 import { SignupForm } from "./SignupForm";
@@ -19,7 +19,7 @@ export default async function SignupPage({
           <Logo size={28} withWordmark />
         </Link>
         <h1 className="font-display mt-10 text-3xl font-semibold tracking-tight text-cloud">
-          Crie sua conta Bigu
+          Crie sua conta Bigugiro
         </h1>
         <p className="mt-2 text-sm text-cloud/70">
           Beta gratuito · taxa zero por 90 dias para os primeiros parceiros.

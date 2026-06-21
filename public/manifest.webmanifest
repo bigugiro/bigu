@@ -1,13 +1,13 @@
 {
-  "name": "Bigu — Giro Nacional de Estoque",
-  "short_name": "Bigu",
+  "name": "Bigugiro — Giro Nacional de Estoque",
+  "short_name": "Bigugiro",
   "description": "Plataforma de giro de estoque da moda: vire encalhe em caixa.",
   "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B1020",
-  "theme_color": "#0B1020",
+  "background_color": "#F8F9FF",
+  "theme_color": "#3730A3",
   "categories": ["business", "shopping", "productivity"],
   "icons": [
     {

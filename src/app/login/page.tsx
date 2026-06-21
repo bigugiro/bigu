@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { Logo } from "@/components/brand/Logo";
 import { LoginForm } from "./LoginForm";
@@ -19,7 +19,7 @@ export default async function LoginPage({
           <Logo size={28} withWordmark />
         </Link>
         <h1 className="font-display mt-10 text-3xl font-semibold tracking-tight text-cloud">
-          Entrar na Bigu
+          Entrar no Bigugiro
         </h1>
         <p className="mt-2 text-sm text-cloud/70">
           Acesse sua conta para gerenciar estoque, anúncios e pedidos.
