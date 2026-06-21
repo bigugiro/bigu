@@ -136,9 +136,9 @@ export function AppShell({ children, empresaNome, nNaoLidas }: Props) {
 
       {/* ── Drawer mobile ── */}
       {drawerOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
-          <div className="relative ml-auto w-72 max-w-[85vw] h-full flex flex-col bg-ink shadow-2xl">
+        <div className="lg:hidden fixed inset-0 z-[100] flex">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setDrawerOpen(false)} />
+          <div className="relative z-10 ml-auto w-72 max-w-[85vw] h-full flex flex-col shadow-2xl border-l border-border" style={{ backgroundColor: "#f8f9ff" }}>
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div>
                 <p className="text-xs uppercase tracking-widest text-cloud/50">Empresa</p>
