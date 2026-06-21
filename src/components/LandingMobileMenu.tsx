@@ -19,9 +19,9 @@ export function LandingMobileMenu() {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex flex-col md:hidden">
+        <div className="fixed inset-0 z-50 flex">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="relative flex flex-col bg-ink h-full w-72 max-w-[85vw] shadow-2xl">
+          <div className="relative ml-auto flex flex-col bg-ink h-full w-72 max-w-[85vw] shadow-2xl">
             <div className="flex items-center justify-end px-4 py-4 border-b border-border">
               <button onClick={() => setOpen(false)} className="p-2 rounded-lg text-cloud/70 hover:bg-muted">
                 <X className="size-5" />
